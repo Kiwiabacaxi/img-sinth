@@ -1,0 +1,23 @@
+# Requirements for Brazilian Pasture Synthetic Image Generator
+# Hugging Face Space deployment
+
+# Core Stable Diffusion
+diffusers==0.24.0
+transformers==4.36.0
+accelerate==0.25.0
+
+# PyTorch (HF Spaces uses pre-installed PyTorch)
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Gradio (HF Spaces may provide, but specify for compatibility)
+gradio>=4.0.0
+
+# Image processing
+Pillow>=10.1.0
+
+# Utilities
+tqdm>=4.66.1
+
+# Optional: xformers for memory efficiency (may not work on all HF GPUs)
+# xformers; platform_system != "Windows"

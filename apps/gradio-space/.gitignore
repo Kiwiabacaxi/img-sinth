@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv
+
+# Gradio
+gradio_cached_examples/
+flagged/
+
+# Model cache
+.cache/
+models/
+*.safetensors
+*.bin
+
+# Outputs
+outputs/
+generated_images/
+*.png
+*.jpg
+*.jpeg
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# HF specific
+.env
+secrets.txt
