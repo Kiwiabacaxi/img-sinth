@@ -4,6 +4,45 @@ Sistema completo de geração de imagens sintéticas de pastagens brasileiras us
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Kiwiabacaxi/img-sinth)
 
+---
+
+## 🌐 **NOVO: Web App Gradio Disponível!**
+
+Agora você pode gerar imagens sintéticas através de uma **interface web interativa**!
+
+### 🚀 3 Formas de Usar:
+
+#### 1️⃣ **App Web Online (Hugging Face Spaces)** ⭐ RECOMENDADO
+- ✅ **GRATUITO** com Zero GPU (T4)
+- ✅ Acessível 24/7 de qualquer lugar
+- ✅ Sem instalação necessária
+- 📍 **Como usar:** Veja [`apps/gradio-space/DEPLOY.md`](apps/gradio-space/DEPLOY.md)
+
+#### 2️⃣ **Testar no Colab (5 minutos)**
+- ✅ Teste rápido antes de fazer deploy
+- ✅ Link público temporário (*.gradio.live)
+- ✅ Usa GPU do Colab
+- 📍 **Notebook:** [`notebooks/apps/Colab_Gradio_App_Test.ipynb`](notebooks/apps/Colab_Gradio_App_Test.ipynb)
+- 📍 **Quick Start:** [`apps/gradio-space/QUICKSTART.md`](apps/gradio-space/QUICKSTART.md)
+
+#### 3️⃣ **Notebook Validado de Produção**
+- ✅ Geração em massa (900+ imagens)
+- ✅ Usado em apresentações reais
+- ✅ Batch processing otimizado
+- 📍 **Notebook:** [`notebooks/generation/Colab_A100_GrassGeneration_100imgs.ipynb`](notebooks/generation/Colab_A100_GrassGeneration_100imgs.ipynb)
+
+### 🎨 Features do App Web:
+- **3 espécies de gramíneas** (Brachiaria, Panicum, Cynodon)
+- **9 condições validadas** (excelente → boa → estresse)
+- **Batch generation** (1-10 imagens)
+- **Prompts customizados** ou validados
+- **Controle de seed** para reprodutibilidade
+- **Export de metadata** (JSON)
+
+**📖 Documentação completa:** [`claude.md`](claude.md) | [`docs/roadmap.md`](docs/roadmap.md)
+
+---
+
 ## 🎯 Objetivos
 
 - **Detecção de plantas invasoras** em pastagens brasileiras
@@ -18,9 +57,46 @@ Baseado nos estudos:
 - **Chen et al. (2025)**: Review abrangente de Stable Diffusion na agricultura
 - **Deng et al. (2025)**: ControlNet + YOLOv8 com FID score 0.98
 
-## 🚀 Início Rápido (Google Colab)
+## 🚀 Início Rápido
 
-### 1. Setup Automático
+### Opção 1: App Web Gradio (Mais Fácil) ⭐
+
+**Testar no Colab (5 minutos):**
+```
+1. Abra: notebooks/apps/Colab_Gradio_App_Test.ipynb
+2. Runtime → Run all
+3. Faça login no Hugging Face quando solicitado
+4. Aguarde ~3 min (carregamento do modelo)
+5. Use o link público gerado (*.gradio.live)
+```
+
+**Deploy no HF Spaces (15 minutos):**
+```
+1. Crie Space em: https://huggingface.co/new-space
+2. Upload arquivos de: apps/gradio-space/
+3. Configure HF_TOKEN nos secrets
+4. Upgrade para Zero GPU (gratuito)
+5. Acesse seu app online 24/7!
+```
+
+📖 **Guia completo:** [`apps/gradio-space/DEPLOY.md`](apps/gradio-space/DEPLOY.md)
+
+### Opção 2: Notebook de Produção Validado
+
+**Geração em Massa (900 imagens):**
+```
+1. Abra: notebooks/generation/Colab_A100_GrassGeneration_100imgs.ipynb
+2. Execute células na ordem
+3. Aguarde ~20 minutos (A100) ou ~40 min (T4)
+4. Imagens salvas automaticamente no Google Drive
+```
+
+✅ **Este notebook foi usado em produção** e gerou imagens para apresentações reais.
+
+### Opção 3: Pipeline Programático (Avançado)
+
+⚠️ **Nota:** Código modular em `src/` não foi totalmente testado. Use notebooks acima para produção.
+
 ```bash
 # Clone do repositório
 !git clone https://github.com/Kiwiabacaxi/img-sinth.git
@@ -35,7 +111,6 @@ print(f"CUDA: {torch.cuda.is_available()}")
 print(f"GPU: {torch.cuda.get_device_name()}")
 ```
 
-### 2. Execução do Pipeline
 ```python
 from src.pipeline import BrazilianPasturePipeline
 
@@ -66,22 +141,47 @@ model = pipeline.train_yolo(
 
 ```
 img-sinth/
-├── notebooks/              # Notebooks executáveis no Colab
-│   ├── 00_Setup_Environment.ipynb
-│   ├── 01_Explore_Prompts.ipynb
-│   ├── 02_Generate_Dataset.ipynb
-│   ├── 03_Quality_Control.ipynb
-│   ├── 04_YOLO_Training.ipynb
-│   └── 05_Evaluation_Benchmark.ipynb
-├── src/                    # Código fonte modular
-│   ├── diffusion/         # Pipeline Stable Diffusion
-│   ├── dataset/           # Geração e formatação de datasets
-│   └── training/          # Treinamento YOLO e avaliação
-├── configs/               # Configurações YAML
-├── assets/                # Recursos de referência
-├── outputs/               # Outputs gerados
-└── docs/                  # Documentação completa
+├── apps/                           # 🌐 NOVO - Aplicações Web
+│   └── gradio-space/               # App Gradio para HF Spaces
+│       ├── app.py                  # Interface Gradio completa
+│       ├── core_pipeline.py        # Pipeline SD 3.5/SDXL
+│       ├── prompt_manager.py       # Gerenciador de prompts
+│       ├── requirements.txt        # Dependências
+│       ├── README.md               # Docs do Space
+│       ├── DEPLOY.md               # Guia de deploy completo
+│       └── QUICKSTART.md           # Quick start 5min
+│
+├── notebooks/
+│   ├── apps/                       # 🌐 NOVO - Notebooks de apps
+│   │   └── Colab_Gradio_App_Test.ipynb  # Testar app no Colab
+│   ├── generation/                 # ✅ Notebooks validados
+│   │   └── Colab_A100_GrassGeneration_100imgs.ipynb  # PRODUÇÃO
+│   ├── old/                        # Notebooks legados (backup)
+│   └── [outros notebooks...]
+│
+├── src/                            # ⚠️ Código modular (não testado)
+│   ├── diffusion/                  # Pipeline Stable Diffusion
+│   ├── dataset/                    # Geração e formatação
+│   └── training/                   # Treinamento YOLO
+│
+├── configs/                        # Configurações YAML
+│   ├── model_configs.yaml          # Configs YOLO completas
+│   ├── generation/                 # Configs de geração
+│   └── prompts/                    # Templates de prompts
+│
+├── docs/                           # 📚 Documentação
+│   ├── roadmap.md                  # 🌐 NOVO - Roadmap completo
+│   └── [outras docs...]
+│
+├── claude.md                       # 🌐 NOVO - Review completo do projeto
+├── README.md                       # Este arquivo
+└── requirements.txt                # Dependências principais
 ```
+
+**Legenda:**
+- 🌐 **NOVO** - Criado recentemente (App Gradio + Docs)
+- ✅ **VALIDADO** - Testado e funcionando em produção
+- ⚠️ **NÃO TESTADO** - Código modular precisa validação
 
 ## 🇧🇷 Especificações Brasileiras
 
@@ -126,6 +226,19 @@ transformers==4.36.0        # Text encoders
 
 ## 📚 Documentação
 
+### 🌐 Documentação do App Gradio (NOVO)
+- **[Quick Start](apps/gradio-space/QUICKSTART.md)**: Começar em 5 minutos
+- **[Deploy Guide](apps/gradio-space/DEPLOY.md)**: Deploy completo no HF Spaces
+- **[App README](apps/gradio-space/README.md)**: Documentação do Space
+
+### 📖 Documentação Geral
+- **[Claude Context](claude.md)**: Review completo do projeto para IA
+- **[Roadmap](docs/roadmap.md)**: Plano de evolução (6 fases)
+- **[Getting Started](docs/getting-started/quick-start.md)**: Início rápido
+- **[Installation](docs/getting-started/installation.md)**: Instalação detalhada
+
+### 📝 Documentação Técnica
+- **[CHANGELOG](docs/CHANGELOG.md)**: Histórico de versões
 - **[Setup Guide](docs/setup.md)**: Configuração detalhada
 - **[API Reference](docs/api.md)**: Documentação da API
 - **[Prompt Engineering](docs/prompts.md)**: Guia de prompts
